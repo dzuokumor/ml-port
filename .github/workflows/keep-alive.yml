@@ -1,0 +1,19 @@
+name: Keep HuggingFace Spaces Alive
+
+on:
+  schedule:
+    - cron: '*/14 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Summarizer API
+        run: curl -s -o /dev/null -w "%{http_code}" https://thisdevishuman-bart-abstractive-summarizer.hf.space/ || true
+
+      - name: Ping Sentiment API
+        run: curl -s -o /dev/null -w "%{http_code}" https://thisdevishuman-lstm-neural-network.hf.space/ || true
+
+      - name: Ping Chatbot API
+        run: curl -s -o /dev/null -w "%{http_code}" https://thisdevishuman-david-rag-chatbot.hf.space/ || true
